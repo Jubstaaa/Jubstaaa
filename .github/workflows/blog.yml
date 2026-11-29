@@ -5,15 +5,18 @@ on:
         - cron: '0 4 * * *'
     workflow_dispatch:
 
-permissions:
-    contents: write
+permissions: {}
 
 jobs:
     update:
+        permissions:
+            contents: write
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-            - uses: gautamkrishnar/blog-post-workflow@v1
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: true
+            - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
               with:
                   feed_list: 'https://ilkerbalcilar.com/feed.xml'
                   max_post_count: 5
