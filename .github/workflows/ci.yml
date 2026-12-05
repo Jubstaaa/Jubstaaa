@@ -39,11 +39,11 @@ jobs:
                       "$GITLEAKS" git /repo --redact --no-banner --log-opts="$range"
 
     check:
+        if: always()
         needs: [gate]
-        if: ${{ !cancelled() }}
         runs-on: ubuntu-latest
         timeout-minutes: 2
         steps:
-            - env:
-                  GATE_RESULT: ${{ needs.gate.result }}
-              run: test "$GATE_RESULT" = success
+            - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+              with:
+                  jobs: ${{ toJSON(needs) }}
