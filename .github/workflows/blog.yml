@@ -10,17 +10,42 @@ permissions: {}
 jobs:
     update:
         permissions:
-            contents: write
+            contents: read
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
-                  persist-credentials: true
+                  persist-credentials: false
             - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
               with:
                   feed_list: 'https://ilkerbalcilar.com/feed.xml'
                   max_post_count: 5
                   template: '$newline- [$title]($url) <sub>$date</sub>'
                   date_format: 'mmm d, yyyy'
-                  commit_message: 'chore: update blog posts'
+                  # main is protected by a ruleset that requires a pull request.
+                  skip_commit: true
+            # An App token, not GITHUB_TOKEN: pull requests opened with
+            # GITHUB_TOKEN do not trigger CI, so the required checks never run.
+            - id: app
+              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              with:
+                  client-id: ${{ vars.APP_CLIENT_ID }}
+                  private-key: ${{ secrets.APP_PRIVATE_KEY }}
+                  permission-contents: write
+                  permission-pull-requests: write
+            - id: pr
+              uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+              with:
+                  token: ${{ steps.app.outputs.token }}
+                  add-paths: README.md
+                  branch: chore/blog-posts
+                  delete-branch: true
+                  commit-message: 'chore: update blog posts'
+                  title: 'chore: update blog posts'
+                  body: Latest posts from the blog feed.
+            - if: steps.pr.outputs.pull-request-operation == 'created'
+              env:
+                  GH_TOKEN: ${{ steps.app.outputs.token }}
+                  PR: ${{ steps.pr.outputs.pull-request-number }}
+              run: gh pr merge "$PR" --auto --squash --repo "$GITHUB_REPOSITORY"
