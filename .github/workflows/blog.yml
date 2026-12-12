@@ -23,10 +23,7 @@ jobs:
                   max_post_count: 5
                   template: '$newline- [$title]($url) <sub>$date</sub>'
                   date_format: 'mmm d, yyyy'
-                  # main is protected by a ruleset that requires a pull request.
                   skip_commit: true
-            # An App token, not GITHUB_TOKEN: pull requests opened with
-            # GITHUB_TOKEN do not trigger CI, so the required checks never run.
             - id: app
               uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
               with:
