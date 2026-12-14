@@ -26,6 +26,7 @@ Most of my side projects start the same way. I notice a gap in something I use e
 - 🚢 **Infra:** self-hosted on DigitalOcean with Docker and Kamal, Cloudflare in front, GitHub Actions for CI, Sentry and Grafana for errors, logs and metrics
 - 🧰 **Tooling:** my own shared ESLint, TypeScript and Renovate presets, reusable GitHub Actions and Claude Code skills that every project builds on
 
+- 💼 **Open to new roles**: [ilkerbalcilartr@gmail.com](mailto:ilkerbalcilartr@gmail.com)
 - 🎓 BSc Software Engineering, İstanbul Nişantaşı
 - 📦 Maintaining **hono-telescope**, **tailwind-hitslop** and **standup-mr** on npm
 - 🎮 Challenger jungle main, still in the jungle at 2am
