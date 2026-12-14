@@ -16,7 +16,7 @@ jobs:
     doctor:
         permissions:
             contents: read
-        uses: Jubstaaa/deploy-actions/.github/workflows/doctor.yml@cd6c40551e749c92ca9c7cf37eafa92d69ad476a # v8.5.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/doctor.yml@aa0ab520c9ea1c228921a6b1c41ef158a1f8f044 # v8.6.0
         with:
             alint: false
             actionlint: true
